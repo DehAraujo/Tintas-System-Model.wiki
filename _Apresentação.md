@@ -3,7 +3,6 @@
 ## Introdução
 
 Este projeto acadêmico foi desenvolvido como parte da disciplina de **Modelagem de Software** no **6º semestre do curso de Ciência da Computação da FEI**. Este projeto visa o desenvolvimento de um software de controle para uma linha de produção de uma indústria de tintas, contratado por uma grande empresa química no processo de atualização de seus sistemas tecnológicos. A linha de produção é responsável pela mistura e distribuição de tintas, com controle preciso sobre as variáveis de produção, como vazão de corantes e controle de potência das bombas. O sistema tem como objetivo garantir a eficiência, segurança e rastreabilidade da produção, além de permitir que a central de monitoramento realize o controle das válvulas, bombas e tanques de forma remota.
----
 
 ## Objetivo
 

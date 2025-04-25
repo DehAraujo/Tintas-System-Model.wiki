@@ -1,1 +1,0 @@
-Responsável por monitorar o andamento do projeto, ajustar os status das válvulas e acompanhar o processo de mistura de tintas. Ele interage com a central de monitoramento e pode emitir comandos para as válvulas.

@@ -7,7 +7,7 @@
 | **ID**             | CU01                                                                |
 |--------------------|--------------------------------------------------------------------|
 | **Função**         | Planejar Produção de Tintas                                        |
-| **Atores**         | Sistema Comercial                                                  |
+| **Atores**         | Sistema Comercial, PCP                                                  |
 | **Prioridade**     | Alta                                                               |
 | **Pré-condição**   | Acesso autorizado do Sistema Comercial                             |
 | **Fluxo Principal**| 1. Sistema Comercial define tipos de tinta e quantidades a produzir. <br> 2. Especifica a proporção de corantes para cada tipo, controladas pelas válvulas V3 a V8. <br> 3. Gera plano de produção com dados completos de dosagem. <br> 4. Envia plano para Central de Monitoramento e PCP. |

@@ -19,7 +19,7 @@
 | **ID**             | CU02                                                                                      |
 |--------------------|------------------------------------------------------------------------------------------|
 | **Função**         | Autorizar o Início da Produção                                                           |
-| **Atores**         | PCP                                                                                      |
+| **Atores**         | PCP, Sistema Comercial, Central de Monitoramento(Operador)     ??                                                                                  |
 | **Prioridade**     | Alta                                                                                     |
 | **Pré-condição**   | Plano de produção recebido do Sistema Comercial                                         |
 | **Fluxo Principal**| 1. PCP analisa o plano recebido. <br> 2. Verifica se o plano está compatível com o cronograma, recursos e prioridades da fábrica. <br> 3. Autoriza a Central de Monitoramento a iniciar a produção. <br> 4. Se autorizado, notifica Sistema Comercial e Central de Monitoramento para iniciar a produção. <br> 5. Se não autorizado, rejeita o plano e envia feedback para Sistema Comercial (loop para revisão - FS01 do CU01). |

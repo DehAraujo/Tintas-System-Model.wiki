@@ -1,6 +1,30 @@
 # Casos de Uso - Sistema de Produção de Tintas
 
 ---
+## CU01 - Planejar Produção
+
+| **ID**             | CU01                                                                                      |
+|--------------------|------------------------------------------------------------------------------------------|
+| **Função**         | Planejar Produção de Tintas                                                              |
+| **Atores**         | Sistema Comercial                                                                        |
+| **Prioridade**     | Alta                                                                                     |
+| **Pré-condição**   | Acesso autorizado do Sistema Comercial                                                  |
+| **Fluxo Principal**| 1. Sistema Comercial define os tipos de tinta, especificando a cor (combinação dos corantes). <br> 2. Define a quantidade total de tinta para cada tipo. <br> 3. Gera o plano de produção com especificações detalhadas. <br> 4. Envia o plano para o PCP e Central de Monitoramento. <br> 5. Aguarda feedback do PCP para validação do plano. <br> 6. Se plano validado, processo finaliza. <br> 7. Se plano rejeitado, Sistema Comercial revisa o plano e retorna ao passo 1 (loop). |
+| **Fluxos Secundários** | **FS01 - Revisão do Plano**: <br> 1. PCP rejeita o plano por incompatibilidade com o cronograma/fábrica. <br> 2. Sistema Comercial recebe feedback e revisa o plano. <br> 3. Reenvia o plano para PCP (volta para passo 4 do fluxo principal). |
+
+---
+
+## CU02 - Autorizar Produção
+
+| **ID**             | CU02                                                                                      |
+|--------------------|------------------------------------------------------------------------------------------|
+| **Função**         | Autorizar o Início da Produção                                                           |
+| **Atores**         | PCP                                                                                      |
+| **Prioridade**     | Alta                                                                                     |
+| **Pré-condição**   | Plano de produção recebido do Sistema Comercial                                         |
+| **Fluxo Principal**| 1. PCP analisa o plano recebido. <br> 2. Verifica se o plano está compatível com o cronograma, recursos e prioridades da fábrica. <br> 3. Autoriza a Central de Monitoramento a iniciar a produção. <br> 4. Se autorizado, notifica Sistema Comercial e Central de Monitoramento para iniciar a produção. <br> 5. Se não autorizado, rejeita o plano e envia feedback para Sistema Comercial (loop para revisão - FS01 do CU01). |
+| **Fluxos Secundários** | **FS01 - Rejeição do Plano**: <br> 1. PCP detecta problemas no plano. <br> 2. Rejeita o plano e envia feedback. |
+
 
 ## CU01 - Planejar Produção
 

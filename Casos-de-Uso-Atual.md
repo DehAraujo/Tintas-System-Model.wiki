@@ -9,7 +9,7 @@
 | **Atores**         | Sistema Comercial, PCP                                                                        |
 | **Prioridade**     | Alta                                                                                     |
 | **Pré-condição**   | Acesso autorizado do Sistema Comercial                                                  |
-| **Fluxo Principal**| 1. Sistema Comercial define os tipos de tinta, especificando a cor (combinação dos corantes). <br> 2. Define a quantidade total de tinta para cada tipo. <br> 3. Gera o plano de produção com especificações detalhadas. <br> 4. Envia o plano para o PCP. <br> 5. Aguarda feedback do PCP para validação do plano. <br> 6. Se plano validado, processo finaliza. <br> 7. Se plano rejeitado, Sistema Comercial revisa o plano e retorna ao passo 1 (loop). |
+| **Fluxo Principal**| 1. Sistema Comercial define os tipos de tinta, especificando a cor (combinação dos corantes). <br> 2. Define a quantidade total de tinta para cada tipo. <br> 3. Gera o plano de produção com especificações detalhadas. <br> 4. Envia o plano para o PCP. <br> 5. Aguarda feedback do PCP para validação do plano. <br> 6. Se plano validado, processo finaliza. <br> 7. Se plano rejeitado, Sistema Comercial revisa o plano**(FS01)**. |
 | **Fluxos Secundários** | **FS01 - Revisão do Plano**: <br> 1. PCP rejeita o plano por incompatibilidade com o cronograma/fábrica. <br> 2. Sistema Comercial recebe feedback e revisa o plano. <br> 3. Reenvia o plano para PCP (volta para passo 4 do fluxo principal). |
 
 ---

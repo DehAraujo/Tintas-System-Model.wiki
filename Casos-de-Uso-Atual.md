@@ -54,15 +54,16 @@
 
 ---
 
+---
 ## CU05 - Monitorar Sistema e Gerar Relatórios
 
-| **ID**             | CU05                                                                |
-|--------------------|--------------------------------------------------------------------|
-| **Função**         | Supervisionar e Emitir Relatórios de Produção                      |
-| **Atores**         | Central de Monitoramento (Operador)                                |
-| **Prioridade**     | Alta                                                               |
-| **Pré-condição**   | Sistema em operação                                                |
-| **Fluxo Principal**| 1. Operador visualiza status de todas válvulas, bombas e tanques via tela da Central. <br> 2. Lê sensores de pressão nas linhas e nível dos tanques (em litros). <br> 3. Em caso de falha detectada, reverte estado de válvulas por segurança. <br> 4. Gera relatórios diários com volumes produzidos por tipo de tinta. <br> 5. Arquiva ou envia relatórios para setores responsáveis. |
-| **Fluxo Secundário** | N/A                                                              |
+| **ID**               | CU05                                                                                       |
+|----------------------|--------------------------------------------------------------------------------------------|
+| **Função**           | Supervisionar e Emitir Relatórios de Produção                                              |
+| **Atores**           | Central de Monitoramento, Operador                                                        |
+| **Prioridade**       | Alta                                                                                       |
+| **Pré-condição**     | Sistema em operação                                                                        |
+| **Fluxo Principal**  | 1. Operador visualiza o status de todas as válvulas, bombas e tanques na tela da Central. <br> 2. Lê os dados dos sensores de pressão nas linhas e os níveis de tinta nos tanques (em litros). <br> 3. Se ocorrer falha na leitura dos sensores, aciona fluxo **FS01**. <br> 4. Caso alguma falha seja detectada, o estado das válvulas é revertido automaticamente por segurança. <br> 5. Operador gera relatórios diários com os volumes produzidos por tipo de tinta. <br> 6. Se ocorrer erro na geração do relatório, aciona fluxo **FS02**. <br> 7. Relatórios são arquivados ou enviados para os setores responsáveis. |
+| **Fluxos Secundários**| **FS01 - Falha na Leitura dos Sensores**: <br> 1. O sistema falha ao obter dados dos sensores de pressão ou de nível. <br> 2. Um alerta é exibido ao operador com a identificação do sensor com problema. <br> 3. Operador solicita verificação técnica ou ativa sensores reserva (se disponíveis). <br> 4. Após normalização, retorna ao passo 2 do fluxo principal. <br><br> **FS02 - Erro na Geração de Relatório**: <br> 1. Durante a geração do relatório ocorre falha (ex: erro no acesso ao banco de dados). <br> 2. Operador é notificado sobre o erro. <br> 3. Nova tentativa automática ou repetição manual pelo operador. <br> 4. Após sucesso, retorna ao passo 7 do fluxo principal. |
 
 ---

@@ -17,64 +17,40 @@
 ## CU02 - Autorizar Produção
 
 | **ID**             | CU02                                                                                      |
+|--------------------|-------------------------------------------------------------------------------------------|
+| **Função**         | Autorizar o Início da Produção                                                            |
+| **Atores**         | PCP, Sistema Comercial, Central de Monitoramento (Operador)                               |
+| **Prioridade**     | Alta                                                                                      |
+| **Pré-condição**   | Plano de produção recebido do Sistema Comercial                                           |
+| **Fluxo Principal**| 1. PCP analisa o plano recebido. <br> 2. Verifica se o plano está compatível com o cronograma, recursos e prioridades da fábrica. <br> 3. Se o plano for aprovado: <br> 4. PCP autoriza a Central de Monitoramento a iniciar a produção. <br> 5. PCP notifica o Sistema Comercial e a Central de Monitoramento sobre a autorização. <br> 6. Se o plano for rejeitado: **(FS01)** <br> 7. PCP envia feedback ao Sistema Comercial para revisão. <br> |
+| **Fluxos Secundários** | **FS01 - Rejeição do Plano**: <br> 1. PCP detecta problemas no plano. <br> 2. Rejeita o plano e envia feedback ao Sistema Comercial. |
+
+---
+
+## CU03 - Executar e Controlar Produção de Tinta
+
+| **ID**             | CU03                                                                                      |
 |--------------------|------------------------------------------------------------------------------------------|
-| **Função**         | Autorizar o Início da Produção                                                           |
-| **Atores**         | PCP, Sistema Comercial, Central de Monitoramento(Operador)     ??                                                                                  |
+| **Função**         | Executar e Controlar Produção de Tinta                                                  |
+| **Atores**         | Central de Monitoramento, Operador, PCP                                   |
 | **Prioridade**     | Alta                                                                                     |
-| **Pré-condição**   | Plano de produção recebido do Sistema Comercial                                         |
-| **Fluxo Principal**| 1. PCP analisa o plano recebido. <br> 2. Verifica se o plano está compatível com o cronograma, recursos e prioridades da fábrica. <br> 3. Autoriza a Central de Monitoramento a iniciar a produção. <br> 4. Se autorizado, notifica Sistema Comercial e Central de Monitoramento para iniciar a produção. <br> 5. Se não autorizado, rejeita o plano e envia feedback para Sistema Comercial (loop para revisão - FS01 do CU01). |
-| **Fluxos Secundários** | **FS01 - Rejeição do Plano**: <br> 1. PCP detecta problemas no plano. <br> 2. Rejeita o plano e envia feedback. |
-
-
-## CU01 - Planejar Produção
-
-| **ID**             | CU01                                                                |
-|--------------------|--------------------------------------------------------------------|
-| **Função**         | Planejar Produção de Tintas                                        |
-| **Atores**         | Sistema Comercial, PCP                                                  |
-| **Prioridade**     | Alta                                                               |
-| **Pré-condição**   | Acesso autorizado do Sistema Comercial                             |
-| **Fluxo Principal**| 1. Sistema Comercial define tipos de tinta e quantidades a produzir. <br> 2. PCP ? Controle? Especifica a proporção de corantes para cada tipo, controladas pelas válvulas V3 a V8. <br> 3. Gera plano de produção com dados completos de dosagem. <br> 4. Envia plano para Central de Monitoramento e PCP. |
-| **Fluxo Secundário** | N/A                                                              |
+| **Pré-condição**   | Produção autorizada pelo PCP <br> Plano de produção recebido                               |
+| **Fluxo Principal**| 1. Central de Monitoramento recebe plano de produção do PCP. <br> 2. Operador ajusta potência das bombas B1 e B2 para controlar vazão das bases (válvulas V1 e V2 são binárias). **(FS01)**<br> 3. Controla válvulas V3 a V8 para dosagem dos corantes com até 8 níveis de vazão. **(FS01)**<br>  4. Aciona os misturadores para homogeneização. **(FS01)**<br> 5. Direciona tinta aos tanques E-7 a E-13 via válvulas V9 a V16 (binárias). **(FS01)**<br> 6. Monitora sensores de pressão e nível dos tanques. **(FS02)** **(FS03)** **(FS04)**<br> 7. Libera entrada de caminhão para esvaziamento dos tanques. <br> 8. Emite relatórios automáticos de produção. |
+| **Fluxos Secundários** | **FS01 - Intervenção Manual:**<br> 1. Operador detecta problema em válvulas, bombas ou misturadores.<br> 2. Opera manualmente para reverter o estado do equipamento.<br><br> **FS02 - Pressão Anormal:**<br> 1. Sensor detecta pressão fora do limite.<br> 2. Operador reduz a potência das bombas ou interrompe a produção.<br><br> **FS03 - Nível Crítico no Tanque:**<br> 1. Sensor indica nível crítico no tanque.<br> 2. Operador redireciona a produção para outro tanque ou pausa o processo.<br><br> **FS04 - Falha na Comunicação:**<br> 1. Perda de comunicação com sensores.<br> 2. Produção é pausada até restabelecimento. |
 
 ---
 
-## CU02 - Autorizar Produção
-
-| **ID**             | CU02                                                                |
-|--------------------|--------------------------------------------------------------------|
-| **Função**         | Autorizar o Início da Produção                                     |
-| **Atores**         | PCP                                                                |
-| **Prioridade**     | Alta                                                               |
-| **Pré-condição**   | Plano de produção já definido pelo Sistema Comercial               |
-| **Fluxo Principal**| 1. PCP analisa plano de produção recebido. <br> 2. Valida compatibilidade com o cronograma da fábrica. <br> 3. Autoriza formalmente a Central de Monitoramento a iniciar a produção. <br> 4. A Central só pode dar início após essa autorização. |
-| **Fluxo Secundário** | N/A                                                              |
-
 ---
-
-## CU03 - Controlar Produção de Tinta
-
-| **ID**             | CU03                                                                |
-|--------------------|--------------------------------------------------------------------|
-| **Função**         | Executar e Controlar Produção de Tinta                             |
-| **Atores**         | Central de Monitoramento (Operador), Sistema Comercial             |
-| **Prioridade**     | Alta                                                               |
-| **Pré-condição**   | Produção autorizada pelo PCP e plano recebido                      |
-| **Fluxo Principal**| 1. Operador da Central ajusta potência das bombas B1 e B2 para controlar a vazão das bases (válvulas V1 e V2 são binárias). <br> 2. Controla válvulas V3 a V8 (8 níveis de vazão) para dosagem dos corantes vindos dos barris. <br> 3. Aciona os misturadores para homogeneização. <br> 4. Direciona a tinta aos tanques E-7 a E-13 através das válvulas V9 a V16 (também binárias). <br> 5. Lê dados dos sensores de pressão e nível dos tanques. <br> 6. Aplica dosagens conforme parâmetros definidos pelo Sistema Comercial. |
-| **Fluxo Secundário** | N/A                                                              |
-
----
-
 ## CU04 - Esvaziar Tanque para Transporte
 
-| **ID**             | CU04                                                                |
-|--------------------|--------------------------------------------------------------------|
-| **Função**         | Transferir Tinta Produzida ao Caminhão de Transporte               |
-| **Atores**         | Caminhão de Transporte, Central de Monitoramento (Operador)        |
-| **Prioridade**     | Média                                                              |
-| **Pré-condição**   | Tanques com tinta pronta e caminhão autorizado para entrada        |
-| **Fluxo Principal**| 1. Caminhão solicita entrada na planta. <br> 2. Operador da Central autoriza acesso. <br> 3. Operador identifica o tanque com carga disponível. <br> 4. Aciona válvula de saída (V9 a V16) para liberar tinta do tanque. <br> 5. Caminhão executa processo `receberCarga()`. |
-| **Fluxo Secundário** | N/A                                                              |
+| **ID**                 | CU04                                                                                       |
+|------------------------|--------------------------------------------------------------------------------------------|
+| **Função**             | Transferir Tinta Produzida ao Caminhão de Transporte                                       |
+| **Atores**             | Caminhão de Transporte, Central de Monitoramento, Operador                                |
+| **Prioridade**         | Média                                                                                      |
+| **Pré-condição**       | Tanques com tinta pronta e caminhão autorizado para entrada                                |
+| **Fluxo Principal**    | 1. Caminhão solicita entrada na planta. <br> 2. Operador da Central verifica autorização e libera entrada. <br> 3. Operador identifica qual tanque está com carga pronta para esvaziamento. <br> 4. Se o tanque estiver indisponível. **FS01**. <br> 5. Operador aciona a válvula correspondente (V9 a V16) para liberar a tinta ao caminhão. <br> 6. Caminhão executa o processo `receberCarga()` e conclui a coleta. <br> 7. Se houver falha de comunicação com o caminhão. **FS02**. |
+| **Fluxos Secundários** | **FS01 - Tanque Ocupado ou Inacessível**: <br> 1. Operador detecta que o tanque selecionado está ocupado, em uso ou com falha. <br> 2. Sistema lista outros tanques disponíveis. <br> 3. Operador seleciona novo tanque. <br> 4. Retorna ao passo 3 do fluxo principal. <br><br> **FS02 - Falha de Comunicação com Caminhão**: <br> 1. Durante o processo `receberCarga()`, há falha de comunicação entre o sistema e o caminhão. <br> 2. Operador é notificado sobre a falha. <br> 3. Aguardam-se tentativas de reconexão automática ou intervenção manual. <br> 4. Quando a falha é resolvida, retorna-se ao passo 6 do fluxo principal. |
 
 ---
 
